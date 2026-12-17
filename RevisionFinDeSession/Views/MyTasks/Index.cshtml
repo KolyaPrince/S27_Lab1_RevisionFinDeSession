@@ -10,18 +10,15 @@
         // #D3D3D3 pour les lignes impaires
         // #E4E4E4 pour les lignes paires
 
-        let tr = document.querySelectorAll("tbody tr");
-        let line = 1;
 
-        for (let e of tr){
-            if (line %2 == 0){
-                e.style.backgroundColor = "#D3D3D3";
-            }
-            else {
-                e.style.backgroundColor = "#E4E4E4";
-            }
-            line += 1;
+        function colorerLignes() {
+            document.querySelectorAll("tbody tr").forEach((ligne, index) => {
+                const couleur = index % 2 === 0 ? "#D3D3D3" : "#E4E4E4";
+                ligne.style.backgroundColor = couleur;
+            })
         }
+
+        colorerLignes();
 
         // TODO: Ajouter un appel AJAX de type get pour compléter une tâche lorsque l'on clique sur le bouton Complete
         // TODO: Il faut également retirer le bouton Complete et le remplacer par la date de complétion de la tâche
@@ -50,6 +47,22 @@
         // TODO: Ajouter un appel AJAX de type get pour effacer une tâche lorsque l'on clique sur le bouton Delete
         // Note: Il faut également retirer le <tr> de la table
         // Note: maintenant que l'on retire un élément, il faudrait mettre à jour notre alternance de couleur pour nos lignes!
+
+        document.querySelectorAll(".delete").forEach(bouton => {
+            bouton.addEventListener("click", async () => {
+                const id = bouton.getAttribute("taskId");
+                const reponse = await fetch(`/MyTasks/Delete/${id}`);
+
+                if (!reponse.ok)
+                {
+                    alert("Impossible de supprimer la tâche")
+                    return;
+                }
+
+                bouton.closest("tr").remove();
+                colorerLignes();
+            });
+        });
 
      
     </script>
