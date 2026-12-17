@@ -27,6 +27,24 @@
         // TODO: Il faut également retirer le bouton Complete et le remplacer par la date de complétion de la tâche
         // Note: La date de complétion doit être affichée en format court et en gras. La méthode toLocaleDateString() de la classe Date va être utile.
 
+        document.querySelectorAll(".complete").forEach(bouton => {
+            bouton.addEventListener("click", async () => {
+                const id = bouton.getAttribute("taskId")
+                const reponse = await fetch(`/MyTasks/Complete/${id}`);
+
+                if (!reponse.ok) {
+                    alert("Impossible de completer la tâche")
+                    return;
+                }
+
+                const data = await reponse.json();
+                const gras = document.createElement("b");
+                gras.textContent = new Date(data.completionDate).toLocaleDateString();
+
+                bouton.replaceWith(gras);
+            });
+        });
+
 
 
         // TODO: Ajouter un appel AJAX de type get pour effacer une tâche lorsque l'on clique sur le bouton Delete
@@ -66,7 +84,7 @@
                 <td>
                     @if (item.CompletionDate != null)
                     {
-                        <b>@item.CompletionDate?.ToShortDateString()</b>
+                        <b>@item.CompletionDate.Value.ToShortDateString()</b>
                         
                     }
                     else
