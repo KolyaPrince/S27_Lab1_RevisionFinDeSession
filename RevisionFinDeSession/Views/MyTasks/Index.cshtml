@@ -10,7 +10,18 @@
         // #D3D3D3 pour les lignes impaires
         // #E4E4E4 pour les lignes paires
 
+        let tr = document.querySelectorAll("tbody tr");
+        let line = 1;
 
+        for (let e of tr){
+            if (line %2 == 0){
+                e.style.backgroundColor = "#D3D3D3";
+            }
+            else {
+                e.style.backgroundColor = "#E4E4E4";
+            }
+            line += 1;
+        }
 
         // TODO: Ajouter un appel AJAX de type get pour compléter une tâche lorsque l'on clique sur le bouton Complete
         // TODO: Il faut également retirer le bouton Complete et le remplacer par la date de complétion de la tâche
@@ -41,6 +52,7 @@
                 @Locals["IsDone"]
             </th>
             <!-- TODO: Ajouter une colonne pour afficher le nom du projet -->
+            <th>Name</th>
             <th>Actions</th>
         </tr>
     </thead>
@@ -62,6 +74,9 @@
                         <button type="button" class="btn btn-primary complete" taskId="@item.Id">@Locals["Complete"]</button>
                     }
 
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.project.Name)
                 </td>
                 <!-- TODO: Ajouter une colonne pour afficher le nom du projet -->
                 <td>

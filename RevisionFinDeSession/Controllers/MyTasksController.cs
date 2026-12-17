@@ -18,13 +18,15 @@ namespace RevisionFinDeSession.Controllers
         // GET: Taches
         public async Task<IActionResult> Index()
         {
-            var myTasks = await _context.MyTasks.ToListAsync();
+            var myTasks = await _context.MyTasks.Include(p => p.project).ToListAsync();
             return View(myTasks);
         }
 
         // GET: Taches/Create
-        public IActionResult Create()
+        public async Task<IActionResult> Create()
         {
+            var projets = await _context.Projects.ToListAsync();
+            ViewBag.Projects = new SelectList(projets, "Id", "Name");
             return View();
         }
 
@@ -41,6 +43,9 @@ namespace RevisionFinDeSession.Controllers
                 await _context.SaveChangesAsync();
                 return RedirectToAction(nameof(Index));
             }
+            var projets = await _context.Projects.ToListAsync();
+            ViewBag.Projects = new SelectList(projets, "Id", "Name", tache.projectId);
+
             return View(tache);
         }
 
